@@ -1,184 +1,126 @@
-# Keywords：领域杠杆词图谱与工具清单
+# Keywords · 领域杠杆词图谱
 
-将未知或复杂专业领域的概念体系，沉淀为一份**直观、可溯源、开箱即取的领域杠杆词图谱（Leverage Words Atlas）与可调度工具清单**。
+[![License: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-2563eb)](LICENSE)
+[![Python](https://img.shields.io/badge/python-%3E%3D3.9-3776ab)](https://www.python.org)
 
-作者：阿祖不看 TVC  ·  小红书同名账号  ·  [demyth.info](https://demyth.info)  ·  `Lawyif@163.com`
+**踏入陌生创作或专业领域前，帮你生成一份「一眼看懂核心术语 + 自带微缩示意图 + 一键可调用 AI 指令」的可交互领域地图网页，从此不用拿大白话跟 AI 瞎碰撞。**
 
-[![License: AGPL-3.0](https://img.shields.io/badge/License-AGPL--3.0-blue.svg)](LICENSE)
-
----
-
-## 为什么需要 Keywords？底层理论与认知痛点
-
-### 1. 语言的边界即认知的边界
-在用 AI 探索或创作某个未知领域时，新手与高手的差距并不在于打字速度或 Prompt 的长短，而在于**领域核心概念的贫瘠与丰饶**：
-* **新手**只能用漫无边际的日常大白话勉强描述：“做一个酷炫的网页，有很多圆角小方块，黑色边框粗一点，黄色背景...”；
-* **专家**只需给出一个精准的概念术语：“`Neobrutalism`” 或 “`Bento Grid`”。
-
-> *"Die Grenzen meiner Sprache bedeuten die Grenzen meiner Welt"*  
-> —— 我的语言的界限意味着我的世界的界限（维特根斯坦，Ludwig Wittgenstein）
-
-人类无法清晰思考自己未曾命名的概念，更无法要求 AI 精确生成自己说不出来的东西。
-
-### 2. 大模型潜在空间的流形采样机制
-大语言模型（LLM）不是死板的字面打字机，而是高维潜在空间的流形采样器：
-* **漫散射与均值坍缩（Regression to the Mean）**：用模糊日常口语描述需求时，注意力向量在潜在空间中过度弥散，最终退化为全网统计概率的平庸均值（俗称 "AI Slop"）。
-* **杠杆词的强引导向量（Steering Vectors & Anchor Tokens）**：行业权威术语是大模型潜在空间中的高密度致密锚点。一个精准的杠杆词，能让多层自注意力机制瞬间收敛到该领域专家语料的优质几何流形上。
-
-### 3. 什么是「杠杆词（Leverage Word）」？
-普通词汇只是描述标签，**杠杆词是高密度的控制手柄**。
-只有当一个词能切实改变人类的观察分辨能力、决策动作、或促使 AI 生成完全不同的结果时，它才被称为杠杆词。
-
-**黄金调度公式**：
-$$\text{专业调度指令} = \text{核心杠杆词 (Anchor)} + \text{2~3 个不可妥协的属性槽位 (Canonical Constraints)}$$
+> 作者：阿祖不看 TVC（小红书同名）· [demyth.info](https://demyth.info) · [Lawyif@163.com](mailto:Lawyif@163.com)
 
 ---
 
-## 双重前置工具与证据地基（严禁空想造词）
+## 一句话看懂：它帮你做什么
 
-本 Skill 严禁跳步臆造。构建任何领域的图谱前，强制顺序执行双前置探索：
+跟 AI 聊一个陌生领域时，外行只能打一长段模糊口水话（结果收获平庸的均值结果），懂行的人只抛一个真词加几个属性约束就能一步到位：
 
-1. **迷雾导航 (`/wayfinder`)**：
-   探明领域骨架、梳理认知边界、辨析主要流派与核心决策分歧，将开放式的学科迷雾收敛为 **3~5 个互斥且支撑决策的主分支（Branches）**。
-2. **一手调研 (`/research`)**：
-   深入行业奠基著作（如设计学派 Nancy Duarte、Edward Tufte；排版学派 Robin Williams 等）、业界标杆工程与权威规范。每一个名词必须外部锚定，中英名成对出自权威一手来源，杜绝凭空造词。
+> **日常大白话（效果看运气）**：
+> “帮我做一个酷炫的网页，有很多圆角小方块，边框清晰，每块大小错开，看起来像高端科技产品官网……”
+>
+> **用上杠杆词（稳定出彩）**：
+> **`Bento Grid`** + 槽位约束：不对称跨列网格（1:1 / 2:1 / 2:2 视觉重心比例）+ 严格统一 12px 槽距 + 单卡只载一个核心指标。
 
-> **前置依赖与出处**：`wayfinder` 与 `research` 是外部 Skill，**不随本仓库分发**。二者来自 [Matt Pocock 的开源 Skill 集](https://github.com/mattpocock/skills)（MIT，Copyright (c) 2026 Matt Pocock）；本仓库只调用它们，不包含其任何内容。环境里没有这两个 Skill 时，用等价的领域建图与一手取证流程完成同样两步再进入图谱构建——**可以换实现，不许跳过**。
-
----
-
-## 可视化呈现哲学：360px 基准视口与比例自适应
-
-**核心契约：以 360px 宽度作为微视口设计基准（Base Viewport），容器 100% 弹性填充，高度自然自洽撑开。**
-
-1. **告别蚂蚁字**：大模型若无尺度基准，极易画出 1200px+ 复合大海报，塞进侧栏抽屉后文字被等比压缩成 3px 无法阅读。锚定 360px 宽度基准可确保字阶在移动端与抽屉中始终处于舒适阅读区间（标题 `12~14px`，正文 `10~12px`）。
-2. **单节点聚焦（Single Concept Micro-Card）**：每个可视化必须是专门为当前单一概念设计的独立微型卡片，禁止跨概念拼接多合一大海报。
-3. **比例驱动自适应**：
-   * 横向对比 / 视频动效 / 双向对照：**16:9**（`viewBox="0 0 360 200"`）
-   * 架构拓扑 / 网格系统 / 卡片组件：**1:1** 或 **4:3**（`viewBox="0 0 360 360"` / `viewBox="0 0 360 270"`）
-   * 移动端界面 / 垂直动线 / 状态流：**9:16** 或纵向自适应卡片
+**Keywords** 会先把陌生领域摸透、对照经典一手资料筛出真正管用的 **“杠杆词”**，再编译成一份**带 SVG/动效微卡片的单文件交互网页（`viewer.html`）** 和供你自己检索的纯文本索引（`index.md`）。
 
 ---
 
-## 标准工作流
+## 不是什么词都建网站：先按你的真实需要分流
 
-```text
-1. 迷雾导航 (Wayfinder 强制) 
-   -> 2. 一手调研 (Research 强制) 
-   -> 3. 提炼杠杆词与槽位 
-   -> 4. 装配 360px 单体微卡片 
-   -> 5. 编译交付双视图
-```
+每次提问都会先选最省力、最合算的路线，不把简单问题复杂化：
 
----
-
-## 交付产物与目录契约
-
-生成的领域图谱目录结构：
-```text
-<atlas-folder>/
-├── index.md              # 纯文本结构化索引，供人浏览或被 Agent grep 快速检索
-├── media/                # 单节点独立可视化微卡片库（SVG / 动效）
-│   ├── cue-concept-a.svg # 概念 A 单体演示 (如 16:9 360x200)
-│   └── cue-concept-b.svg # 概念 B 单体演示 (如 9:16 360x380)
-├── atlas.json            # 结构化数据源契约（branches, nodes, cues, distinctions, prompt, examples）
-└── viewer.html           # 编译生成的单文件交互式思维导图（带 Inspector 属性抽屉）
-```
+| 你的问题类型 | 本 Skill 怎么处理 | 拿到什么结果 |
+| --- | --- | --- |
+| **建图谱（主路）**：“我想系统吃透网页动效 / 排版 / 某学科的话语体系并反复调用” | 先摸清分支骨架 → 查一手经典文献实锤术语（严禁自造词）→ 画 360px 独立小卡片 → 编译交付 | 可交互思维导图网页 `viewer.html` + `media/` 卡片库 + `index.md` |
+| **直接解释**：“‘视觉层级’和‘对比度’到底什么区别？” | **直接当场讲透**，不建整套图谱也不绕弯 | 一段清晰的人话对比与可观察特征 |
+| **转执行**：“用刚才说的 Bento Grid 把我这个页面改了” | 只输出核心词判据和关键属性约束槽位，把话筒交还执行工具 | 可直接喂给前端 / 设计 Skill 的精准参数清单 |
 
 ---
 
-## 内置 CLI 工具箱
+## 核心特色：为什么生成出来的图谱真正好用
 
-无需从头手写前端，本 Skill 内置完整的确定性工程工具：
-
-1. **轻量数据契约校验**：
-   ```bash
-   python3 scripts/validate_atlas.py <path/to/atlas.json>
-   ```
-   *检查 JSON 结构完整性、ID 唯一性、必要字段与依赖关系。*
-
-2. **一键编译交互式思维导图**：
-   ```bash
-   python3 scripts/build_viewer.py <path/to/atlas.json> --output <path/to/viewer.html>
-   ```
-   *将数据注入单文件 Web 视图，集成可视化思维导图、全键盘快捷键导航与一键 Prompt 复制。*
+- **中英出处双实锤，不许 AI 瞎造黑话**：每个纳入图谱的词必须同时在一手经典文献或权威工程规范里找到实证来源，凑不出可靠出处就老实标记「自造/动作描述」，决不用假学术词唬人。
+- **按 360px 卡片精做微图示，不再生成缩小到 3px 的乱海报**：每个概念配有专属比例（16:9 横向动效、1:1 网格架构、9:16 竖屏界面）的单节点卡片，哪怕放进 370px 的编辑器侧边栏也字迹清晰。
+- **右侧自带“抄作业”属性抽屉**：在 `viewer.html` 里点中任意概念，直接看到「肉眼怎么辨别它、它和易混词不是啥、附带参数槽位的一键 Prompt」并一点复制。
 
 ---
 
-## 安装与使用
+## 快速开始与安装
 
-### 安装至各 Agent Runtime
-
-推荐用 skills CLI 安装：
+### 1. Codex / Claude Code 用户（独立克隆即可用，零公共依赖）
 
 ```bash
 npx skills add https://github.com/thePlannerIvan/keywords --skill keywords
 ```
 
-也可以克隆到支持 Skill 的 Agent 目录（以下为 Claude Code）：
+或克隆到本地 Skill 目录：
 
 ```bash
 git clone https://github.com/thePlannerIvan/keywords.git ~/.claude/skills/keywords
+# 或
+git clone https://github.com/thePlannerIvan/keywords.git ~/.codex/skills/keywords
 ```
 
-两个脚本只用 `python3` 标准库，无需安装依赖。`build_viewer.py` 会把 DSH 设计令牌内联进页面（模板里有 267 处 `var(--dsw-*)` 引用，缺了整页会走形），所以令牌表随本仓库发了一份字节级镜像 `assets/dsh-tokens.css` —— **单独克隆就能出图，不需要额外安装 `planners-review-core`**。
-
-镜像的上游是 `planners-review-core/assets/dsh-tokens.css`（抽自 DSH 发行版 0.2.0-rc.2，MIT，许可见 [assets/dsh-tokens.LICENSE.txt](assets/dsh-tokens.LICENSE.txt)）。构建时会打印实际用的是哪一份；两份同时存在且内容不一致时，会直接告警提醒同步：
-
-```bash
-# 在 monorepo 内重新同步镜像（上游重跑 vendor_dsh_tokens.py 之后也要跑一次）
-cp 00-system/planners-review-core/assets/dsh-tokens.{css,LICENSE.txt} \
-   06-agent-productivity/keywords/assets/
-```
-
-`validate_atlas.py` 不依赖令牌表，可完全独立运行。
-
-### 典型调用指令
+### 2. 直接这样开始（示例指令）
 
 ```text
-我想系统了解一下「网页动效设计与微交互（Micro-interactions）」。
-请用 /keywords 为我构建一份包含核心流派、经典术语与控制手柄的杠杆词图谱。
+使用 $keywords 帮我系统建立一份「网页动效与微交互（Micro-interactions）」的杠杆词图谱：
+梳理清楚核心流派、给出每个词肉眼可见的辨别特征和易混对比，带参数槽位 Prompt，并编译一份 viewer.html 给我逛。
 ```
+
+### 运行时依赖与可选搭档
+
+- **本机环境**：只需要 **Python 3.9+ 标准库**，不装第三方 Python 包、也不用 API Key。
+- **独立运行无额外依赖**：构建网页所需的 DSH 视觉令牌（MIT）已自带镜像在 `assets/dsh-tokens.css`，**不依赖安装 `planners-review-core`**；但生成的单文件网页本身保留了 `{{REVIEW_BRIDGE}}` 注入点，在 DSH 侧栏和普通浏览器里都能流畅打开。
+- **配合探索前置 Skill（可选）**：当环境里装有 Matt Pocock 开源的 [`wayfinder` 与 `research`](https://github.com/mattpocock/skills)（MIT）时会自动协同先定域骨架、再挖一手出处；缺少它们时会自动用等价的多步取证流程替代，不跳过一手验证。
 
 ---
 
-## 仓库结构
+<details>
+<summary>开发者与方法论细节：底层原理、交付目录契约、验证命令与 DSH 令牌同步（普通用户可忽略）</summary>
+
+### 为什么叫“杠杆词”？（理论背景）
+
+大语言模型在高维语义空间中采样：日常口水话会让注意力弥散，收敛回全网平均水平（AI Slop）；来自领域权威文献与经典专著的术语加上 2～3 个属性槽位（$\text{专业调度指令} = \text{核心杠杆词} + \text{属性槽位约束}$），则充当高信噪比的“方向舵”，在降低人类记忆负荷（Herbert Simon 组块理论）的同时精准对齐专业语料流形。
+
+### 标准交付产物结构
+
+```text
+<atlas-folder>/
+├── index.md              # 纯文本总览索引，方便人浏览或 Agent grep 快速检索
+├── media/                # 以 360px 为基准视口的单节点独立微卡片（SVG / 动效）
+├── atlas.json            # 结构化数据源（branches, nodes, cues, distinctions, prompt, sources）
+└── viewer.html           # 离线单文件交互式思维导图（含 Inspector 属性抽屉）
+```
+
+### 校验与编译 CLI
+
+```bash
+# 1. 数据契约校验（ID 唯一性、必填字段等）
+python3 scripts/validate_atlas.py evals/fixtures/bento-atlas.json
+
+# 2. 编译离线单文件交互式图谱页
+python3 scripts/build_viewer.py evals/fixtures/bento-atlas.json --output /tmp/bento-viewer.html
+```
+
+*(Monorepo 维护提示：`assets/dsh-tokens.css` 源自 `00-system/planners-review-core/assets/dsh-tokens.css`；当上游重跑 `vendor_dsh_tokens.py` 时，`build_viewer.py` 检测到与上游不一致会告警提示同步，可用 `cp 00-system/planners-review-core/assets/dsh-tokens.{css,LICENSE.txt} 06-agent-productivity/keywords/assets/` 更新。)*
+
+### 仓库结构
 
 ```text
 keywords/
-├── SKILL.md                # 核心执行规范与工作流契约
-├── GOTCHAS.md              # 踩坑记录与反模式候选池
-├── README.md               # 本说明文档
-├── LICENSE                 # AGPL-3.0 许可文本
-├── NOTICE                  # 作者与来源归属
-├── TRADEMARK.md            # 名称使用边界
-├── COMMERCIAL.md           # 合作与授权入口
-├── THIRD_PARTY_NOTICES.md  # 第三方组件与许可（DSH 设计令牌，MIT）
-├── .gitignore              # 缓存、环境与产物忽略规则
-├── agents/
-│   └── openai.yaml         # Agent 界面元数据声明
-├── assets/
-│   ├── keywords-viewer.html # 离线单文件思维导图骨架模板
-│   ├── dsh-tokens.css      # DSH 设计令牌镜像（勿手改，来自 planners-review-core）
-│   └── dsh-tokens.LICENSE.txt # 上述令牌的 MIT 许可全文
-├── evals/
-│   ├── evals.json          # 评测用例集
-│   └── fixtures/           # 样例数据（如 Bento Grid 图谱）
-├── references/             # 领域知识体系与架构文档
-│   ├── architecture.md     # 模块所有权与系统接缝
-│   ├── leverage-words.md   # 杠杆词提炼与晋升准则
-│   ├── knowledge-graph.md  # 知识图谱结构规范
-│   ├── presentation.md     # 360px 视口与可视化规范
-│   └── maintenance-history.md # 维护历史记录
-└── scripts/                # 确定性工具箱
-    ├── validate_atlas.py   # 数据契约校验器
-    └── build_viewer.py     # 单文件交互页面编译器
+├── SKILL.md                   三路分流、360px 单节点契约与 atlas schema
+├── assets/                    viewer 骨架与 DSH 令牌镜像（MIT）
+├── references/                杠杆词晋升规则、图谱结构与架构边界
+├── scripts/                   validate_atlas.py 与 build_viewer.py
+├── evals/                     评测集与 bento-atlas 样例
+└── GOTCHAS.md
 ```
+
+</details>
 
 ---
 
-## 开源与归属
+## 第三方许可、品牌边界与商业合作
 
-许可文本见 [LICENSE](LICENSE)（AGPL-3.0，允许商业使用；修改版与网络服务需公开对应源码）。作者和来源见 [NOTICE](NOTICE)，名称使用边界见 [TRADEMARK.md](TRADEMARK.md)，合作与授权入口见 [COMMERCIAL.md](COMMERCIAL.md)，随仓库分发的第三方内容（DSH 设计令牌，MIT / DeepSeek）见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
-
-署名用于仓库文档与工作过程页面；生成的图谱、`viewer.html` 等交付物默认不带项目品牌信息，除非使用者明确要求。
+- **许可协议**：本项目以 [AGPL-3.0-only](LICENSE) 发布，可商业使用，修改版或网络服务须公开源码。随附的 DSH 设计令牌（`assets/dsh-tokens.css`）遵循 MIT 许可，完整说明见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) 与 [assets/dsh-tokens.LICENSE.txt](assets/dsh-tokens.LICENSE.txt)。
+- **署名边界**：作者归属保留在 [NOTICE](NOTICE) 与流程文档中，生成给你的图谱与 `viewer.html` 默认不带作者署名；品牌与二开要求见 [TRADEMARK.md](TRADEMARK.md)。
+- **商业支持**：行业专有杠杆词资产库构建、企业设计/研发系统接入或闭源授权，请联系 `Lawyif@163.com` 或访问 [demyth.info](https://demyth.info)，详见 [COMMERCIAL.md](COMMERCIAL.md)。
