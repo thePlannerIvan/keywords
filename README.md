@@ -80,22 +80,22 @@ npx skills add https://github.com/thePlannerIvan/keywords --skill keywords -y
 ---
 
 <details>
-<summary>开发者说明：交付结构、CLI、可选外部前置与方法论细节（普通用户可忽略）</summary>
+<summary>开发者说明：交付结构、CLI、外部前置与方法论细节（普通用户可忽略）</summary>
 
 ### 为什么叫“杠杆词”与 360px 微视口契约
 
-- **调度公式**：$\text{专业调度指令} = \text{核心杠杆词} + \text{2\~3 个属性槽位约束}$，将平庸的均值输出收敛到专业语料流形。
+- **杠杆词结构**：核心杠杆词（Anchor）+ 2–3 个具体属性约束（Slots），把模糊描述收束成可稳定复现的专业指令。
 - **360px 基准微卡片**：每个概念独立绘制一张专属比例（`16:9` / `1:1` / `9:16`）微卡片，塞进 370px 侧栏抽屉依然清晰可读。
-- **可选前置 Skill**：当环境里装有 Matt Pocock 开源的 [`wayfinder` 与 `research`](https://github.com/mattpocock/skills)（MIT）时会自动协同先定域骨架、再挖一手出处；缺少它们时会自动用等价的多步取证流程替代，不跳过一手验证。
+- **外部前置 Skill（工具可换、步骤不跳）**：建图谱前必须完成「领域建图 → 一手取证」两步。若环境已安装 Matt Pocock 开源的 [`wayfinder` 与 `research`](https://github.com/mattpocock/skills)（MIT，不随本仓库分发），会直接调用两者协同完成；未安装时使用等价的领域建图与一手取证流程替代，绝不跳过核验。
 
 ### 标准交付产物结构
 
 ```text
 <atlas-folder>/
-├── index.md              # 纯文本总览索引，方便人浏览或 Agent grep 检索
+├── index.md              # 与 atlas.json 同步的纯文本总览索引，方便人浏览或 Agent grep 检索
 ├── media/                # 以 360px 为基准视口的单节点独立微卡片（SVG / 动效）
-├── atlas.json            # 结构化数据源（branches, nodes, cues, distinctions, prompt, sources）
-└── viewer.html           # 离线单文件交互式思维导图（含 Inspector 属性抽屉）
+├── atlas.json            # 结构化真源（校验与编译输入：branches, nodes, cues, distinctions, prompt, sources）
+└── viewer.html           # 由 atlas.json 编译生成的离线单文件交互式思维导图（含 Inspector 属性抽屉）
 ```
 
 ### 校验与编译 CLI
@@ -112,10 +112,9 @@ python3 scripts/build_viewer.py evals/fixtures/bento-atlas.json --output /tmp/be
 
 ```text
 keywords/
-├── SKILL.md                   # 三路分流、360px 单节点契约与 atlas schema
-├── GOTCHAS.md
+├── SKILL.md                   # 三路分流、五步流程、360px 单节点契约与 atlas schema
 ├── assets/                    # viewer 骨架与 DSH 令牌镜像（MIT）
-├── references/                # 杠杆词晋升规则、图谱结构与架构边界
+├── references/                # 杠杆词晋升测试、图谱结构、可视化规范与架构边界
 ├── scripts/                   # validate_atlas.py 与 build_viewer.py
 └── evals/                     # 评测集与 bento-atlas 样例
 ```

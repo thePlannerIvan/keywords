@@ -28,6 +28,6 @@ Use the least elaborate representation that makes the intended difference obviou
   - Every concept features an actionable one-click Prompt box.
 - The interface strictly follows DSH technical minimalism: no unnecessary engineering logs or audit dumps in the primary view.
 - The page works with keyboard navigation and responsive layout.
-- The page remains useful if a media file is missing.
+- The page remains useful if a media file is missing: record an explicit missing-media note in `examples` instead of fabricating or omitting the gap.
 
 The Viewer is a shared tool. Keep its layout robust and feed new atlas data into it.

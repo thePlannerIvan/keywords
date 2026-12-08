@@ -28,7 +28,7 @@ Every edge must answer a reader's question. Decorative connections make a graph 
 - **Example:** an observable artifact, excerpt, image, clip, or diagram.
 - **Source:** where the meaning or example can be checked.
 
-The HTML can combine these roles visually, but the Markdown should name them so a model can retrieve them precisely.
+The HTML Viewer can combine these roles visually, while `atlas.json` (via `kind`, `examples`, and `sources`) and `index.md` must name them explicitly so both the Viewer and grep-based retrieval stay aligned.
 
 ## Scale
 
