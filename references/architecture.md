@@ -6,15 +6,15 @@
 
 ## Modules
 
-| Module | Unique owner | Interface | Does not do |
-|---|---|---|---|
-| Question scope | `SKILL.md` | user problem -> target decisions and boundaries | does not define the whole field |
-| Domain mapping | `wayfinder` (or equivalent step) | open domain fog -> 3–5 mutually exclusive decision branches | does not store source evidence |
-| Primary-source research | `research` (or equivalent step) | branch questions -> verified terms, provenance, media, counterexamples | does not decide the final keyword taxonomy |
-| Leverage test | `references/leverage-words.md` | candidate term -> observable, contrastive, command-ready term | does not promote by popularity |
-| Atlas source | `atlas.json` + synchronized `index.md` | question -> branches, nodes, cues, distinctions, prompts, examples, sources | does not hide semantic content only in HTML |
-| Viewer tool | `assets/keywords-viewer.html` + `scripts/build_viewer.py` | `atlas.json` -> standalone `viewer.html` | does not author semantic content |
-| Validation | `scripts/validate_atlas.py` | `atlas.json` -> mechanical errors/warnings | does not prove teaching quality |
+| Module | Unique owner | Interface |
+|---|---|---|
+| Question scope | `SKILL.md` | user problem -> target decisions and scope boundary |
+| Domain mapping | `wayfinder` (or Step 1 equivalent) | open domain fog -> 3–5 mutually exclusive decision branches |
+| Primary-source research | `research` (or Step 2 equivalent) | branch questions -> verified terms, provenance, media, counterexamples |
+| Leverage test | `references/leverage-words.md` | candidate term -> observable, contrastive, command-ready leverage word |
+| Atlas contract | `references/atlas-schema.md` | `atlas.json` + synchronized `index.md` -> branches, nodes, cues, distinctions, prompts, media, sources |
+| Viewer compiler | `assets/keywords-viewer.html` + `scripts/build_viewer.py` | validated `atlas.json` -> standalone `viewer.html` |
+| Validation gate | `scripts/validate_atlas.py` | `atlas.json` + local `examples[].src` + sibling `index.md` -> contract pass (`OK`) or stderr errors |
 
 ## Seams
 
@@ -22,12 +22,12 @@
 - Research hands over evidence and media; the leverage test turns them into promoted keywords, distinctions, and parameterized prompts.
 - `atlas.json` is the structured source of truth for validation and Viewer compilation; `index.md` is the synchronized Markdown index for human reading and agent grep retrieval.
 - `viewer.html` is the compiled interactive interface for humans; `atlas.json` and `index.md` remain the editable, model-readable sources.
-- A production Skill may consume a compact pointer to `index.md` or `atlas.json`, while `keywords` itself does not take over production.
+- A production Skill may consume a compact pointer to `index.md` or `atlas.json`, while `keywords` itself hands off execution to production tools.
 
 ## Two truths that must stay separate
 
 1. **Research material vs atlas:** research material records what was found and how it can be verified; the atlas organizes only the concepts needed to change decisions for the current question.
-2. **Source files (`atlas.json` + `index.md`) vs generated presentation (`viewer.html`):** edit `atlas.json` (and keep `index.md` in sync), then re-run `scripts/build_viewer.py`; never hand-edit semantic content inside the generated HTML page.
+2. **Source files (`atlas.json` + `index.md`) vs generated presentation (`viewer.html`):** edit `atlas.json` (and keep `index.md` in sync), re-run `scripts/validate_atlas.py` and `scripts/build_viewer.py`; keep semantic edits in source files rather than the compiled HTML.
 
 ## Retirement rule
 

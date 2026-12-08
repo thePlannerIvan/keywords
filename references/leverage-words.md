@@ -27,7 +27,7 @@ candidate term
 
 Do not promote a word because it is fashionable, difficult, or present in a source. Keep it as supporting vocabulary when it names something real but does not yet help the user make a decision.
 
-**Observable-example requirement:** never promote a term to a `keyword` without an observable example (micro-card, screenshot, clip, or diagram) that lets a person recognize and invoke it. When local media cannot yet be supplied, record an explicit missing-media note in `examples` rather than faking or hiding the gap.
+**Observable-example requirement:** promote a term to a `keyword` only with an observable example (360px SVG/image micro-card, screenshot, or diagram) that lets a person recognize and invoke it. When local media cannot yet be supplied, omit the `examples` entry (the Viewer ignores `examples[0]` unless `src` is non-empty, and `validate_atlas.py` rejects empty/missing `src`) and record the missing-media gap explicitly in `index.md` and the node's `why` field (or top-level `unresolved`).
 
 ## Good command translation
 

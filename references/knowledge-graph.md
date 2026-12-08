@@ -19,6 +19,8 @@ Use a tree when the main relationship is general-to-specific. Add typed edges on
 
 Every edge must answer a reader's question. Decorative connections make a graph look intelligent while reducing its teaching value.
 
+> **Viewer rendering note:** `keywords-viewer.html` currently renders **only** the `root -> branches -> nodes` (`branch`/`parent`) tree and does **not** render `edges`. Record cross-branch relationships explicitly in `index.md` (and optionally in `atlas.json`'s `edges` for text/grep metadata).
+
 ## Node roles
 
 - **Decision:** what the user must choose or judge.
