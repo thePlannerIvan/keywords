@@ -10,6 +10,16 @@
 ---
 
 <p align="center">
+  <a href="https://demyth.info/skills/#keywords" title="在 Planner's Desk 展厅查看完整说明与安装">
+    <img src="https://demyth.info/skills/media/keywords-preview-v1.webp" alt="Keywords 产品交互演示：陌生领域，一张杠杆词图谱" width="100%" />
+  </a>
+</p>
+
+<p align="center">
+  <em>陌生领域，一张杠杆词图谱：一手核验术语与 360px 概念微卡片 · <a href="https://demyth.info/skills/#keywords">在 Planner's Desk 展厅查看完整说明与安装 ↗</a></em>
+</p>
+
+<p align="center">
   <img src="assets/showcase/keywords-viewer.png" alt="Keywords 领域杠杆词交互图谱：左侧思维导图与右侧一键调度指令抽屉" width="100%" />
 </p>
 
