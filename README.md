@@ -123,7 +123,7 @@ python3 scripts/build_viewer.py evals/fixtures/bento-atlas.json --output /tmp/be
 ```text
 keywords/
 ├── SKILL.md                   # 三路分流、五步流程、360px 单节点契约与 atlas schema
-├── assets/                    # viewer 骨架与 DSH 令牌镜像（MIT）
+├── assets/                    # viewer 骨架与自包含 DSH 令牌（MIT）
 ├── references/                # 杠杆词晋升测试、图谱结构、可视化规范与架构边界
 ├── scripts/                   # validate_atlas.py 与 build_viewer.py
 └── evals/                     # 评测集与 bento-atlas 样例

@@ -4,8 +4,8 @@ Keywords 包含下列第三方内容。其原始声明继续适用于对应部�
 
 - **DSH 设计令牌** —— `assets/dsh-tokens.css`、`assets/dsh-tokens.LICENSE.txt`
   - 许可：MIT，Copyright (c) 2026 DeepSeek
-  - 来源：从本机 DeepSeek Harness 发行版（0.2.0-rc.2）抽取，由 `planners-review-core/scripts/vendor_dsh_tokens.py` 生成
-  - 本仓库保存的是该文件的**字节级镜像**，用于在缺少 `planners-review-core` 时仍能独立构建图谱页面；镜像的同步方式与漂移提示见 [README.md](README.md)。上游那份仍是唯一真相源，勿手改镜像。
+  - 来源：从 DeepSeek Harness 发行版（0.2.0-rc.2）抽取的静态设计令牌表
+  - 本仓库随附该文件的自包含副本，使 `keywords` 在独立克隆或离线环境下可直接编译图谱页面，无需外部依赖；如需更新请保持原始 MIT 许可声明与 `assets/dsh-tokens.LICENSE.txt` 完整。
 
 ## MIT License
 
