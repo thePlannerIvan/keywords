@@ -1,11 +1,11 @@
-# Keywords · 领域杠杆词图谱
+# <img src="assets/planners-desk.svg" width="32" height="32" alt="" /> Keywords · 领域杠杆词图谱
 
 [![License: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-2563eb)](LICENSE)
 [![Python](https://img.shields.io/badge/python-%3E%3D3.9-3776ab)](https://www.python.org)
 
 **踏入陌生创作或专业领域前，帮你生成一份「一眼看懂核心术语 + 自带微缩示意图 + 一键可调用 AI 指令」的可交互领域地图网页，从此不用拿大白话跟 AI 瞎碰撞。**
 
-> 作者：阿祖不看 TVC（小红书同名）· [demyth.info](https://demyth.info) · [Lawyif@163.com](mailto:Lawyif@163.com)
+> [Planner’s Desk](https://demyth.info/skills/) · 作者：阿祖不看 TVC（小红书同名）· [demyth.info](https://demyth.info) · [Lawyif@163.com](mailto:Lawyif@163.com)
 
 ---
 
