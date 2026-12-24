@@ -11,7 +11,7 @@
 
 <p align="center">
   <a href="https://demyth.info/skills/#keywords" title="在 Planner's Desk 展厅查看完整说明与安装">
-    <img src="https://demyth.info/skills/media/keywords-preview-v1.webp" alt="Keywords 产品交互演示：陌生领域，一张杠杆词图谱" width="100%" />
+    <img src="https://demyth.info/skills/media/keywords-preview-v4.webp" alt="Keywords 产品交互演示：陌生领域，一张杠杆词图谱" width="100%" />
   </a>
 </p>
 
